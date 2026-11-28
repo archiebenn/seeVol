@@ -15,7 +15,7 @@ import seevol
 #    size=100, seed=78, n_steps=30000, branch_prob=1e-5, radius=1
 #)
 
-def extract_surfaces(vol):
+def extract_mesh(vol):
 
     # create 3D grid with dimensions defined by .npy volume size (+ 1 cell in each dimension for pyvista)
     grid = pv.ImageData(dimensions=np.array(vol.shape) + 1)

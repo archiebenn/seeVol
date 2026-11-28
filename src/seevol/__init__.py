@@ -7,10 +7,10 @@ from .voxel_cpp import (
     shortest_path_bfs,
 )
 from .generator import excavate_tunnels
-from .helpers import binary_swap
+from .helpers import binary_swap, get_voxel_surface
 from .pyvista_AW_visibility import visibility_vis
 from .pyvista_BFS_spatial import bfs_all_vis, bfs_shortest_vis
-from .pyvista_surfaces import extract_surfaces
+from .pyvista_surfaces import extract_mesh
 
 __all__ = [
     # cpp
@@ -26,5 +26,6 @@ __all__ = [
     "visibility_vis",
     "bfs_all_vis",
     "bfs_shortest_vis",
-    "extract_surfaces"
+    "extract_mesh",
+    "get_voxel_surface"
 ]

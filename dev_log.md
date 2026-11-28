@@ -8,9 +8,7 @@ Date started: 26-10-2026
 
 --------- current to do list -----------
 
-- fix bfs_all_vis() to actually mark starting voxel  
 - look into Dijkstra's Algorithm for diagonals (26 neighbours per voxel instead of 6)  
-- try to setup surface version as an option (ecologically relevant for my phd)  
 - clarify what outputs mean more generally i.e. visibility score for a voxel is a degree valu for that node in a graph sense  
 - make a function to return a single voxel's visibility (so fits between current is_visible and all pairs function)  
 - look into computing whole graph spatial values - this only takes on coordinate but could build to work across the whole graph (adjacent to the full `visibility_score()` at each voxel)  
@@ -236,3 +234,12 @@ find src \( -name "*.cpp" -o -name "*.hpp" \) -exec clang-format -i {} \;
 - re-wrote README for less focus on just visibility side  
 - updating tunnel excatavor to dig differently based on condition of no. of steps head has taken  
 - this update to excavator produced tunnel structures which resemble ant nests more closely (with horixontal chambers and vertical shafts etc.)  
+
+## 28-11-26  
+
+- tried to implement a numpy operatiom to only keep surface voxels  
+- so these are voxels which are 0 but are connected by one of 6 edges to a 1/closed  
+- think it kind of worked but needs imprvement  
+- basically this checks 6 faces for a 1 for every open voxel and only keeps ones with a 1  
+- however, current BFS algorithm also only does a 6-face search. if two adjacent surface voxels are only connected diagonally then a path through/on this surface angle won't be found by the spatial algorithm, so won't be connected  
+- need to fix this by implementing 18/26 face BFS or dijkstra's  

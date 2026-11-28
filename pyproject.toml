@@ -18,7 +18,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
 ]
-dependencies = ["numpy", "pyvista[colormaps]"]
+dependencies = ["numpy", "pyvista[colormaps]", "scipy"]
 
 [project.urls]
 Repository = "https://github.com/archiebenn/seeVol"
