@@ -143,7 +143,8 @@ visibility_graph(pybind11::array_t<uint8_t> volume, bool verbose) {
     for (int y = 0; y < y_dim; ++y)
       for (int z = 0; z < z_dim; ++z)
         if (accessor(x, y, z) == 0)
-          // record empty voxel coordinates into open_voxels
+
+          // add empty voxel coordinates into open_voxels vector
           open_voxels.push_back({x, y, z});
 
   // n = total number of free/open voxels found
@@ -182,7 +183,6 @@ visibility_graph(pybind11::array_t<uint8_t> volume, bool verbose) {
 #pragma omp parallel
     {
       // per thread results: avoids a data race from many threads doing
-      // push_back into the shared 'edges' object
       std::vector<std::pair<int, int>> local;
 
 // split the outer loop across threads. dynamic, 16 = threads grab chunks of 16
@@ -281,7 +281,8 @@ visibility_scores(pybind11::array_t<uint8_t> volume, bool verbose) {
     for (int y = 0; y < accessor.shape(1); ++y)
       for (int z = 0; z < accessor.shape(2); ++z)
         if (accessor(x, y, z) == 0)
-          // record empty voxel coordinates into open_voxels
+
+          // add empty voxel coordinates into open_voxels vector
           open_voxels.push_back({x, y, z});
 
   // n = total number of free/open voxels found
